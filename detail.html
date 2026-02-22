@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoodLuck Classes MNE · courses</title>
+    <!-- Font Awesome 6 (free) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            /* same background as in the image: soft paper/old texture with subtle light */
+            background: #f3e9d2 url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBkPSJNMjAgMjBhMTAgMTAgMCAwIDEgMTAgMTAgMTAgMTAgMCAwIDEtMTAgMTAgMTAgMTAgMCAwIDEtMTAtMTAgMTAgMTAgMCAwIDEgMTAtMTB6IiBmaWxsPSIjZDhjM2E5IiBvcGFjaXR5PSIwLjA0Ii8+PHBhdGggZD0iTTAgMGw0MCA0ME0wIDQwbDQwLTQwIiBzdHJva2U9IiNiYWE5OGQiIHN0cm9rZS13aWR0aD0iMC41IiBvcGFjaXR5PSIwLjA2Ii8+PC9zdmc+');
+            background-repeat: repeat;
+            background-color: #f8f0e1;
+            /* warm base */
+            color: #2e241e;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 1300px;
+            margin: 0 auto;
+            background-color: rgba(255, 250, 240, 0.7);
+            /* semi‑transparent linen */
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(60, 40, 20, 0.4);
+            padding: 2rem 2.2rem;
+            border: 1px solid #e3cfb6;
+        }
+
+        /* header with two lines & contact row */
+        .header {
+            border-bottom: 3px solid #b3936b;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #3b281c;
+            text-shadow: 2px 2px 0 rgba(200, 160, 120, 0.3);
+            margin-bottom: 0.2rem;
+        }
+
+        .header h1 i {
+            color: #a5714c;
+            font-size: 2.4rem;
+            margin-right: 8px;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem 3rem;
+            align-items: center;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            background: #eadbc5;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            width: fit-content;
+        }
+
+        .contact-row i {
+            color: #7b4f2e;
+            width: 1.8rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-row a {
+            color: #2e241e;
+            text-decoration: none;
+            margin: 0 0.5rem 0 0.2rem;
+            transition: color 0.2s;
+        }
+
+        .contact-row a:hover {
+            color: #9e6a3e;
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-left: auto;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            color: #4d3221;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.1);
+            color: #b3572b;
+        }
+
+        /* two main columns for original lists */
+        .course-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 2.5rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .card {
+            background: #fefcf7;
+            border-radius: 24px;
+            padding: 1.8rem 1.8rem 2rem 1.8rem;
+            box-shadow: 0 6px 14px #dac9b4;
+            border: 1px solid #efdecb;
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            border-left: 10px solid #b97d4f;
+            padding-left: 1.3rem;
+            margin-bottom: 1.8rem;
+            color: #3e2c1c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 i {
+            font-size: 1.8rem;
+            color: #a2633a;
+        }
+
+        .course-list {
+            list-style: none;
+        }
+
+        .course-list li {
+            margin-bottom: 0.9rem;
+            font-size: 1.1rem;
+            font-weight: 450;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .course-list li strong {
+            font-weight: 600;
+            color: #593d27;
+            min-width: 30px;
+        }
+
+        .sub-list {
+            margin-left: 2.3rem;
+            list-style: none;
+            margin-top: 0.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-list li {
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+            color: #4f3a2a;
+        }
+
+        .sub-list i {
+            color: #b78a5b;
+            width: 20px;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            background: #eddbc8;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+            white-space: nowrap;
+        }
+
+        /* additional description sections (CMAT, abroad, etc) */
+        .extra-description {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin: 2.5rem 0 2rem 0;
+        }
+
+        .desc-item {
+            background: #f3e9db;
+            border-radius: 28px;
+            padding: 1.6rem 2rem;
+            border: 1px solid #cdb69b;
+            box-shadow: inset 0 0 0 2px #fffcf7, 0 6px 12px #ccb698;
+        }
+
+        .desc-item h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #2f4d3a;
+            /* deep greenish for differentiation */
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px dashed #b48c65;
+            padding-bottom: 0.4rem;
+        }
+
+        .desc-item h3 i {
+            color: #5e7d5e;
+            font-size: 2rem;
+        }
+
+        .desc-item p {
+            font-size: 1.16rem;
+            margin-bottom: 0.6rem;
+            color: #2f261e;
+        }
+
+        .desc-item p i {
+            color: #886e4c;
+            margin-right: 10px;
+        }
+
+        /* online & other courses come after extra desc, but keep original order */
+        .other-courses {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .other-card {
+            background: #fffcf3;
+            border-radius: 22px;
+            padding: 1.6rem 1.8rem;
+            border: 1px solid #d8c2a8;
+        }
+
+        .other-card h3 {
+            font-size: 1.8rem;
+            color: #8b623f;
+            border-bottom: 2px dotted #cfb597;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .compact-list {
+            list-style: none;
+        }
+
+        .compact-list li {
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+        }
+
+        .compact-list ul {
+            margin-left: 1.8rem;
+            list-style: circle;
+            color: #624a33;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #bb9b7d, #f1e2d2, #bb9b7d);
+            margin: 2rem 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 1.2rem;
+            background: #e2cfb8;
+            padding: 1rem 2rem;
+            border-radius: 40px;
+            color: #2b1c0f;
+            margin-top: 2rem;
+        }
+
+        .footer-note i {
+            margin: 0 6px;
+            color: #ac4e2c;
+        }
+
+        /* location with icon */
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f7ede0;
+            border-radius: 30px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+        }
+
+        /* small screens */
+        @media (max-width: 750px) {
+            .page {
+                padding: 1.2rem;
+            }
+
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .contact-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .social-links {
+                margin-left: 0;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <!-- header with name + contact + socials -->
+        <div class="header">
+            <h1></i><B> GOODLUCK CLASSES MNR</B></h1>
+            <div class="contact-row">
+                <span><i class="fas fa-phone-alt"></i>099-520349, 9810620877</span>
+
+                <span class="location"><i class="fas fa-map-pin"></i> Galli No. 1, Salghadi Road</span>
+                <span class="social-links">
+                    <a href="https://www.facebook.com/good.luck.classes.mnr" aria-label="Facebook"><i
+                            class="fab fa-facebook"></i></a>
+                    <a href="https://www.tiktok.com/@good.luck.classes.mnr" aria-label="TikTok"><i
+                            class="fab fa-tiktok"></i></a>
+                </span>
+            </div>
+        </div>
+
+        <!-- original physical + online grid (exactly as in prompt) -->
+        <div class="course-grid">
+            <!-- LEFT: Physical Courses -->
+            <div class="card">
+                <h2><i class="fas fa-person-chalkboard"></i> Physical Courses</h2>
+                <ol class="course-list" start="1" style="list-style-type: decimal; margin-left: 1.8rem;">
+                    <li>Child Tuition Class (1-7) all subjects</li>
+                    <li>Tuition Classes (8,9,10) all subjects</li>
+                    <li>SEE full package</li>
+                    <li>SEE Grade Improvement</li>
+                    <li>Tuition classes (11 and 12) all subjects</li>
+                    <li>+2 Full Package</li>
+                    <li>+2 Grade Improvement</li>
+                    <li>Bachelor Tuition
+                        <ul class="sub-list">
+                            <li><i class="fas fa-caret-right"></i> TU <i class="fas fa-angles-right"
+                                    style="font-size:0.8rem;"></i> BBS, BCA</li>
+                            <li><i class="fas fa-caret-right"></i> PU <i class="fas fa-angles-right"></i> BBA, BCA</li>
+                            <li><i class="fas fa-caret-right"></i> FWU <i class="fas fa-angles-right"></i> BBS, BBA</li>
+                        </ul>
+                    </li>
+                    <li>LokSewa Aayog
+                        <ul class="sub-list">
+                            <li><i class="fas fa-caret-right"></i> Na Su</li>
+                            <li><i class="fas fa-caret-right"></i> Kharidar</li>
+                            <li><i class="fas fa-caret-right"></i> Sikshyak Sewa aayog</li>
+                            <li><i class="fas fa-caret-right"></i> Teaching license</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- RIGHT: Online Courses + (10,11,12) as per structure -->
+            <div class="card">
+                <h2><i class="fas fa-globe"></i> Online Courses</h2>
+                <ol class="course-list" start="1" style="list-style-type: decimal; margin-left: 1.8rem;">
+                    <li>Class 12 Management</li>
+                    <li>Class 12 Science</li>
+                    <li>BBS first year TU</li>
+                    <li>BBS Second Year TU</li>
+                    <li>BBS third year TU</li>
+                    <li>BBS fourth year TU</li>
+                </ol>
+                <!-- 10. Force  (exact) -->
+                <h3 style="margin: 1.2rem 0 0.2rem 1rem; font-size: 1.6rem; color:#664a31;"><i
+                        class="fas fa-shield-alt"></i> 10. Force</h3>
+                <ul class="sub-list" style="margin-bottom:1.2rem;">
+                    <li><i class="fas fa-caret-right"></i> Ban Rakshyak</li>
+                    <li><i class="fas fa-caret-right"></i> Nepal Police</li>
+                    <li><i class="fas fa-caret-right"></i> Nepal Army</li>
+                    <li><i class="fas fa-caret-right"></i> APF</li>
+                </ul>
+                <!-- 11. Language Classes -->
+                <h3 style="margin: 0.8rem 0 0.2rem 1rem; font-size: 1.6rem; color:#664a31;"><i
+                        class="fas fa-language"></i> 11. Language Classes</h3>
+                <ul class="sub-list">
+                    <li><i class="fas fa-caret-right"></i> English Language (Basic & Advance)</li>
+                    <li><i class="fas fa-caret-right"></i> Japanese Language</li>
+                    <li><i class="fas fa-caret-right"></i> Korean Language</li>
+                    <li><i class="fas fa-caret-right"></i> IELTS</li>
+                    <li><i class="fas fa-caret-right"></i> PTE</li>
+                </ul>
+                <!-- 12. Computer Classes -->
+                <h3 style="margin: 0.8rem 0 0.2rem 1rem; font-size: 1.6rem; color:#664a31;"><i
+                        class="fas fa-laptop-code"></i> 12. Computer Classes</h3>
+                <ul class="sub-list">
+                    <li><i class="fas fa-caret-right"></i> Basic Computer</li>
+                    <li><i class="fas fa-caret-right"></i> Diploma in Computer</li>
+                    <li><i class="fas fa-caret-right"></i> 1 Year IT</li>
+                    <li><i class="fas fa-caret-right"></i> Video Editing</li>
+                    <li><i class="fas fa-caret-right"></i> Graphics Design</li>
+                    <li><i class="fas fa-caret-right"></i> Web Development</li>
+                    <li><i class="fas fa-caret-right"></i> Digital Marketing</li>
+                </ul>
+            </div>
+        </div>
+
+        <!--  newly added descriptive sections (CMAT, abroad, Gulf, etc)  -->
+        <div class="extra-description">
+            <div class="desc-item">
+                <h3><i class="fas fa-graduation-cap"></i> CMAT & Entrance Prep</h3>
+                <p><i class="fas fa-star"></i> +2 पछि उच्च शिक्षाका लागि तयार हुन विशेष CMAT तथा प्रवेश परीक्षा तयारी
+                    कक्षाहरू। जसले विद्यार्थीलाई भर्ना परीक्षामा उत्कृष्ट नतिजा प्राप्त गर्न मद्दत गर्छ।</p>
+            </div>
+            <div class="desc-item">
+                <h3><i class="fas fa-plane"></i> Abroad Study & Languages</h3>
+                <p><i class="fas fa-language"></i> जापान, कोरिया, अष्ट्रेलिया, क्यानडा र अमेरिकाका लागि भाषा तयारी तथा
+                    करियर परामर्श।</p>
+            </div>
+            <div class="desc-item">
+                <h3><i class="fas fa-user-graduate"></i> शैक्षिक तथा लोकसेवा तयारी</h3>
+                <p><i class="fas fa-book"></i> कक्षा १ देखि स्नातकोत्तर (Master Degree) सम्मका ट्युसनहरू तथा लोकसेवा,
+                    शिक्षक सेवा, प्रहरी, सेना (असि/क्याडेट) का विशेष परीक्षाहरूको तयारी।</p>
+            </div>
+            <div class="desc-item">
+                <h3><i class="fas fa-chart-line"></i> Professional & IT Training</h3>
+                <p><i class="fas fa-calculator"></i> Tally, Busy जस्ता व्यावहारिक लेखा तालिमहरू तथा कम्प्युटर डिप्लोमा
+                    (ग्राफिक्स, भिडियो सम्पादन) कोर्सहरू।</p>
+            </div>
+            <div class="desc-item">
+                <h3><i class="fas fa-passport"></i> Gulf Country Visa Guidance</h3>
+                <p><i class="fas fa-globe-asia"></i> खाडी मुलुकहरू (Gulf Countries) मा वैदेशिक रोजगारी वा अध्ययनका लागि
+                    जान चाहनेहरूका लागि English Language र विशेष Visa Interview Guidance। हामी तपाईंलाई भिसा प्रक्रिया र
+                    आवश्यक भाषाहरूमा पूर्ण रूपमा दक्ष बनाउँदछौँ ।</p>
+            </div>
+            <div class="desc-item">
+                <h3><i class="fab fa-youtube"></i> Online Classes & YouTube Support</h3>
+                <p><i class="fas fa-video"></i> कक्षा १२, स्नातक (Bachelor) र स्नातकोत्तर (Master) तहका अनलाइन कक्षाहरू
+                    सञ्चालन हुनुका साथै प्रत्येक कक्षाका लागि हाम्रो आधिकारिक YouTube च्यानल मार्फत विशेष भिडियो सपोर्ट
+                    प्रदान गरिन्छ।</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- repeating force / language / computer already inside right card, but we already listed, so fine.
+         but to be exact with original "other courses" group we may show compact view -->
+        <div class="other-courses">
+            <div class="other-card">
+                <h3><i class="fas fa-balance-scale"></i> LokSewa Aayog (Detail)</h3>
+                <ul class="compact-list">
+                    <li>Na Su</li>
+                    <li>Kharidar</li>
+                    <li>Sikshyak Sewa aayog</li>
+                    <li>Teaching license</li>
+                </ul>
+            </div>
+            <div class="other-card">
+                <h3><i class="fas fa-helmet-safety"></i> Force Prep</h3>
+                <ul class="compact-list">
+                    <li>Ban Rakshyak</li>
+                    <li>Nepal Police</li>
+                    <li>Nepal Army</li>
+                    <li>APF</li>
+                </ul>
+            </div>
+            <div class="other-card">
+                <h3><i class="fas fa-headphones"></i> Lang / IT</h3>
+                <ul class="compact-list">
+                    <li>English (Basic & Advance)</li>
+                    <li>Japanese, Korean</li>
+                    <li>IELTS, PTE</li>
+                    <li>Basic to Digital Marketing</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- footer with contact reminder -->
+        <div class="footer-note">
+            <i class="fas fa-map-marker-alt"></i> Galli No. 1, Salghadi Road
+
+        </div>
+    </div>
+
+    <!-- minimal JS for console greetings (not necessary, but adds a bit) -->
+    <script>
+        (function () {
+            console.log('📚 GoodLuck Classes MNE – सबै प्रकारका शैक्षिक तथा प्रविधि तालिम');
+            // optional interactive hover effect (trivial)
+            const cards = document.querySelectorAll('.card, .desc-item, .other-card');
+            cards.forEach(c => {
+                c.addEventListener('mouseenter', () => c.style.transition = 'transform 0.15s, box-shadow 0.2s');
+                c.addEventListener('mouseenter', () => { if (window.innerWidth > 900) c.style.transform = 'scale(1.005)'; });
+                c.addEventListener('mouseleave', () => c.style.transform = 'scale(1)');
+            });
+        })();
+    </script>
+</body>
+
+</html>
